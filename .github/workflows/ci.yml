@@ -21,8 +21,12 @@ jobs:
         run: |
           echo "/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin" >> "$GITHUB_PATH"
 
-      - name: Install and test Formula/keel.rb
+      - name: Install and test keellang/tap/keel
         run: |
-          brew install --verbose ./Formula/keel.rb
-          brew test --verbose ./Formula/keel.rb
+          TAP_DIR="$(brew --repository)/Library/Taps/keellang/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew install --verbose keellang/tap/keel
+          brew test --verbose keellang/tap/keel
           keel --version
