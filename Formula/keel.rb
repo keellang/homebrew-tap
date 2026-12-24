@@ -1,20 +1,20 @@
 class Keel < Formula
   desc "GC-first, 5-axis orthogonal programming language with a zero-OCaml self-hosted compiler"
   homepage "https://keellang.github.io"
-  version "1.2.1"
+  version "1.3.0"
   license :cannot_represent # LicenseRef-MITNC-1.0 (MIT + NO CLAUDE License)
 
   on_macos do
     on_arm do
       url "https://github.com/keellang/keel/releases/download/v#{version}/keel-#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "bda221cf2572c088a86f610d765fcd5b1b34956b65dbb47e5b7de29ac8e36386"
+      sha256 "71993770f167344d649d7eafcaa793c7de353ffe75adc3d88dd3aea22f122b87"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/keellang/keel/releases/download/v#{version}/keel-#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "00af3b932e55005f2795ac7f62e5dce4160031df8e086c2923f7e024446fc4af"
+      sha256 "eddbaff976634dfd53eb449c67ade00af591912700b467c62178b7c7e5ebc8a7"
       depends_on "llvm"
     end
   end
